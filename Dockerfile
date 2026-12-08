@@ -27,3 +27,4 @@ COPY --from=builder /app/scripts/migrate.mjs /app/docker-entrypoint.sh ./
 USER nextjs
 EXPOSE 3000
 ENTRYPOINT ["sh", "./docker-entrypoint.sh"]
+#
