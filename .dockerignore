@@ -1,0 +1,15 @@
+# Secrets : ne jamais les mettre dans l'image
+.env
+.env.*
+
+# Générés / réinstallés dans le Dockerfile
+node_modules
+.next
+
+# Inutiles dans l'image
+.git
+.vscode
+npm-debug.log*
+Dockerfile
+docker-compose*.yml
+.dockerignore

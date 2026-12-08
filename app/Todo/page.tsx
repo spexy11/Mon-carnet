@@ -2,10 +2,9 @@ import Button from "@/app/components/Button";
 import Field from "@/app/components/Field";
 import { createTask, deleteTask, getTasks, toggleTask } from "@/lib/Tasks";
 import Link from "next/link";
+import { Suspense } from "react";
 
-export default async function TodoPage() {
-  const tasks = await getTasks();
-
+export default function TodoPage() {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">Mes tâches</h1>
@@ -24,6 +23,19 @@ export default async function TodoPage() {
         <Button type="submit">Ajouter</Button>
       </form>
 
+      <Suspense fallback={<p>Chargement…</p>}>
+        <TaskList />
+      </Suspense>
+    </>
+  );
+}
+
+// Sans "use cache", la requête est faite à chaque visite (jamais au build)
+async function TaskList() {
+  const tasks = await getTasks();
+
+  return (
+    <>
       {tasks.length === 0 && <p>Aucune tâche pour le moment.</p>}
 
       {/* READ */}

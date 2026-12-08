@@ -3,19 +3,15 @@
 import { db } from "@/db";
 import { tasksTable } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import { cacheTag, updateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 export async function getTasks() {
-  "use cache";
-  cacheTag("tasks");
   const tasks = await db.select().from(tasksTable);
   return tasks;
 }
 
 export async function getTask(id: string) {
-  "use cache";
-  cacheTag("tasks");
   const tasks = await db.select().from(tasksTable).where(eq(tasksTable.id, id));
   return tasks[0];
 }
