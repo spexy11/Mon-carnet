@@ -1,6 +1,6 @@
 import Button from "@/app/components/Button";
 import Field from "@/app/components/Field";
-import { editTask, getTask } from "@/lib/Tasks";
+import { editTask, getTask } from "@/lib/tasks";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -17,14 +17,13 @@ export default function EditTaskPage(props: EditTaskPageProps) {
         <EditForm params={props.params} />
       </Suspense>
 
-      <Link href="/Todo" className="mt-4 inline-block underline">
+      <Link href="/todo" className="mt-4 inline-block underline">
         Annuler
       </Link>
     </>
   );
 }
 
-// params + requête BDD = données de requête → doivent être dans un <Suspense>
 async function EditForm(props: EditTaskPageProps) {
   const id = (await props.params).id;
   const task = await getTask(id);

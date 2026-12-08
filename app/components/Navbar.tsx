@@ -15,7 +15,7 @@ export default function Navbar() {
           </Link>
         </li>
         <li>
-          <Link href="/Todo" className="hover:text-slate-400">
+          <Link href="/todo" className="hover:text-slate-400">
             Todo
           </Link>
         </li>

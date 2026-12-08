@@ -31,7 +31,7 @@ export async function editTask(form: FormData) {
     await db.update(tasksTable).set({ title }).where(eq(tasksTable.id, id));
   }
   updateTag("tasks");
-  redirect("/Todo");
+  redirect("/todo");
 }
 
 export async function toggleTask(id: string) {

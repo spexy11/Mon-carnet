@@ -1,6 +1,6 @@
 import Button from "@/app/components/Button";
 import Field from "@/app/components/Field";
-import { createTask, deleteTask, getTasks, toggleTask } from "@/lib/Tasks";
+import { createTask, deleteTask, getTasks, toggleTask } from "@/lib/tasks";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -59,7 +59,7 @@ async function TaskList() {
             </span>
 
             {/* UPDATE : renommer */}
-            <Link href={`/Todo/edit/${task.id}`} className="underline">
+            <Link href={`/todo/edit/${task.id}`} className="underline">
               Modifier
             </Link>
 
