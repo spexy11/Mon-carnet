@@ -10,11 +10,6 @@ export default function Navbar() {
           </Link>
         </li>
         <li>
-          <Link href="/blog" className="hover:text-slate-400">
-            blog
-          </Link>
-        </li>
-        <li>
           <Link href="/todo" className="hover:text-slate-400">
             Todo
           </Link>
